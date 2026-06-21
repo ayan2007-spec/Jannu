@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 For Hana</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f7c6d9, #a3b18a);
+    overflow:hidden;
+}
+
+/* hearts */
+.heart{
+    position:absolute;
+    color:#ff4d88;
+    animation: floatUp 6s linear infinite;
+    font-size:18px;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(100vh);opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* login */
+#loginPage{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:85%;
+    max-width:380px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2{ color:#6b8f71; font-size:18px; }
+
+button{
+    width:100%;
+    margin:10px 0;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#f7c6d9;
+    font-weight:bold;
+    font-size:16px;
+}
+
+/* secret button */
+#secretBtn{
+    display:none;
+    opacity:0;
+    transition:0.5s;
+}
+
+/* popup */
+#popup{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(8px);
+    z-index:999;
+}
+
+#popup div{
+    background:linear-gradient(135deg,#fff,#ffe6f0);
+    padding:30px;
+    border-radius:20px;
+    font-size:20px;
+    color:#6b8f71;
+}
+
+/* love page */
+#lovePage{
+    display:none;
+    text-align:center;
+    padding:10px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:20px;
+}
+
+.card{
+    height:80px;
+    background:white;
+    border-radius:10px;
+    font-size:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    filter:blur(2px);
+}
+
+.card.revealed{
+    filter:blur(0);
+    background:#fff0f6;
+}
+
+/* story page */
+#storyPage{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#f7c6d9,#a3b18a);
+    padding:25px;
+    overflow-y:auto;
+}
+
+#storyText{
+    max-width:500px;
+    color:white;
+    font-size:18px;
+    line-height:1.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b6b8f6b2.mp3">
+</audio>
+
+<!-- LOGIN -->
+<div id="loginPage">
+<div class="box">
+<h2>What’s Ayan’s fav thing in the world?</h2>
+
+<button onclick="wrong('sports')">Sports</button>
+<button onclick="wrong('food')">Food</button>
+<button onclick="wrong('sleep')">Sleep</button>
+<button onclick="wrong('gym')">Gym</button>
+
+<button id="secretBtn" onclick="correct()">obv u pagal 💖</button>
+</div>
+</div>
+
+<!-- POPUP -->
+<div id="popup"><div></div></div>
+
+<!-- LOVE PAGE -->
+<div id="lovePage">
+<h2>💖 100 Reasons I Love You 💖</h2>
+<div class="grid" id="grid"></div>
+</div>
+
+<!-- STORY PAGE -->
+<div id="storyPage">
+<div id="storyText"></div>
+</div>
+
+<script>
+
+/* hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+
+/* WRONG */
+let wrongClicks=0;
+
+function wrong(choice){
+let popup=document.getElementById("popup");
+let msg="";
+
+if(choice==="sports") msg="Ahh come on 😭 I love sports but nah jaanu…";
+if(choice==="food") msg="Food?? 😭 tempting but not it 💕";
+if(choice==="sleep") msg="Sleep… relatable 😭 but no 💖";
+if(choice==="gym") msg="Gym?? 💀 nahh not even close 😌";
+
+popup.children[0].innerText=msg;
+popup.style.display="flex";
+
+setTimeout(()=>popup.style.display="none",1700);
+
+wrongClicks++;
+if(wrongClicks>=4){
+let btn=document.getElementById("secretBtn");
+btn.style.display="block";
+setTimeout(()=>btn.style.opacity="1",50);
+}
+}
+
+/* CORRECT */
+function correct(){
+document.getElementById("music").play();
+
+let popup=document.getElementById("popup");
+popup.children[0].innerHTML="I lovee you jaanu 💖";
+popup.style.display="flex";
+
+/* LOVE EXPLOSION */
+let words=["Hana 💖","you are beautiful","my jaanu","my sweetheart","my home","so precious","so rare"];
+
+let i=0;
+let interval=setInterval(()=>{
+if(i>=words.length){
+clearInterval(interval);
+
+setTimeout(()=>{
+popup.style.display="none";
+document.getElementById("loginPage").style.display="none";
+document.getElementById("lovePage").style.display="block";
+generateCards();
+},1000);
+
+return;
+}
+
+let span=document.createElement("div");
+span.innerText=words[i];
+span.style.position="absolute";
+span.style.left=Math.random()*80+"vw";
+span.style.top=Math.random()*80+"vh";
+span.style.color="white";
+span.style.fontWeight="bold";
+
+popup.appendChild(span);
+i++;
+},200);
+}
+
+/* 100 REASONS */
+let reasons=[
+"Hana is insanely talented in art 🎨",
+"Her writing is full of emotion ✍️",
+"Her deen is beautiful and strong 🤍",
+"She stayed loyal even after 4 years apart 💖",
+"She came back into my life again",
+"Her smile feels like peace 🙂",
+"She understands me deeply",
+"She is my jaan in every way",
+"Silence with her feels safe",
+"She has a soft heart and strong soul",
+"I love how she cares",
+"I love how she overthinks because she cares",
+"I love how she became my home",
+"I love how she chose me again",
+"I love how she feels like destiny"
+];
+
+function generateCards(){
+let grid=document.getElementById("grid");
+
+for(let i=0;i<100;i++){
+let div=document.createElement("div");
+div.className="card";
+div.innerText="💖";
+
+div.onclick=function(){
+div.classList.add("revealed");
+div.innerText=reasons[i%reasons.length];
+
+if(i===99){
+setTimeout(showStory,1000);
+}
+}
+
+grid.appendChild(div);
+}
+}
+
+/* STORY */
+function showStory(){
+document.getElementById("lovePage").style.display="none";
+document.getElementById("storyPage").style.display="flex";
+
+let text=`We didn’t start perfect… but we started real.
+
+Even after time and distance, you came back to me.
+
+Hana, you are my peace, my loyalty, my home.
+
+Allah brought us back together for a reason.
+
+And I will never take you for granted again 💖`;
+
+let i=0;
+let box=document.getElementById("storyText");
+
+function type(){
+if(i<text.length){
+box.innerHTML+=text[i];
+i++;
+setTimeout(type,25);
+}
+}
+type();
+}
+
+</script>
+
+</body>
+</html>
